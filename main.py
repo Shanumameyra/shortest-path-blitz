@@ -168,11 +168,16 @@ def _find_case(in_dir):
 
 
 def solve():
+    # The harness mounts the case at /input and the answers at /output in
+    # the grader, and names both through the environment (MAKEFUN_INPUT_DIR
+    # / MAKEFUN_OUTPUT_DIR): under the process driver those are host temp
+    # dirs, not the literal paths. Read the variables first, then the
+    # literal mounts, then a local input/ + out/ pair for manual runs.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
-        in_path = _find_case("/input")
-        out_dir = "/output"
+        in_path = _find_case(in_dir)
     except OSError:
-        # Local run / harness without mounted dirs.
         in_path = _find_case("input")
         out_dir = "out"
 
